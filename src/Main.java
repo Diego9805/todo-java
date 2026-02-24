@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
@@ -11,6 +13,15 @@ public class Main {
             String task = sc.nextLine();
             tasks.add(task);
             System.out.println(tasks);
+            try {
+                FileWriter fw = new FileWriter("tasks.txt");
+                for (String t : tasks) {
+                    fw.write(t + "\n");
+                }
+                fw.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 }
